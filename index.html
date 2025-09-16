@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Molecular Dynamics</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/animejs/lib/anime.min.js"></script>
+    <link rel="stylesheet" href="src/css/styles.css">
+</head>
+<body class="bg-gray-900 text-white">
+    <div class="molecule-container" id="scene"></div>
+    
+    <!-- Header with Stats -->
+    <div class="fixed top-0 left-0 right-0 p-4 bg-black bg-opacity-90 border-b border-green-500 shadow-lg">
+        <h1 class="text-3xl font-bold mb-4 text-green-400">Quantum Molecular Dynamics Lab</h1>
+        <div id="stats" class="grid grid-cols-4 gap-4">
+            <div class="calculation">
+                <strong>Quantum System Stats:</strong><br>
+                Temperature: <span id="temp">0</span>K<br>
+                Pressure: <span id="pressure">0</span>Pa<br>
+                Entropy: <span id="entropy">0</span>J/K<br>
+                Energy: <span id="energy">0</span>eV
+            </div>
+            <div class="calculation">
+                <strong>Simulation Time:</strong><br>
+                Total Time: <span id="sim-time">0</span>fs<br>
+                Real Time: <span id="real-time">0</span>s<br>
+                Frame Rate: <span id="fps">0</span>FPS<br>
+                Steps: <span id="steps">0</span>
+            </div>
+            <div class="calculation">
+                <strong>Molecular Controls:</strong><br>
+                <button id="pause-btn" class="control-btn bg-green-700 px-3 py-1 rounded mr-2">Pause</button>
+                <button id="reset-btn" class="control-btn bg-green-700 px-3 py-1 rounded">Reset</button><br>
+                <button id="add-mol-btn" class="control-btn bg-green-700 px-3 py-1 rounded mt-2">Add Molecule</button>
+                <span id="status" class="text-green-400 ml-2">Running</span>
+            </div>
+            <div class="calculation">
+                <strong>Visualization:</strong><br>
+                <label class="flex items-center">
+                    <input type="checkbox" id="show-electrons" checked class="mr-2"> Show Electrons
+                </label>
+                <label class="flex items-center">
+                    <input type="range" id="speed-slider" min="0" max="200" value="100" class="w-full mt-2">
+                    <span id="speed-value" class="ml-2">1.0x</span>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <!-- Calculations Panel -->
+    <div id="calculations" class="fixed bottom-0 left-0 right-0 p-4 bg-black bg-opacity-90 border-t border-green-500">
+        <div class="flex justify-between items-center mb-2">
+            <h2 class="text-2xl text-green-400">Quantum Calculations</h2>
+            <button id="export-btn" class="control-btn bg-green-700 px-3 py-1 rounded">Export Data</button>
+        </div>
+        <div id="results" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4"></div>
+    </div>
+
+    <!-- JavaScript Modules -->
+    <script src="src/js/config.js"></script>
+    <script src="src/js/molecule.js"></script>
+    <script src="src/js/simulation.js"></script>
+    <script src="src/js/controls.js"></script>
+    <script src="src/js/stats.js"></script>
+    <script src="src/js/main.js"></script>
+</body>
+</html>
